@@ -13,6 +13,8 @@ export function AnalysisView({ result }: { result: AnalyzeResult }) {
       {result.source === 'saved' && (
         <p className="text-sm text-ink-soft">De live analyse lukte nu niet, dit is een eerder opgeslagen analyse.</p>
       )}
+      {/* first, because whether a person has to decide matters more than anything below it */}
+      {analysis.needsHuman && <HumanCheck reason={analysis.humanReason} />}
       <dl className="grid gap-6 sm:grid-cols-2">
         <Fact label="Soort reactie" value={CATEGORY_LABELS[analysis.category]} isEmphasized />
         <Fact
@@ -25,7 +27,6 @@ export function AnalysisView({ result }: { result: AnalyzeResult }) {
         <Fact label="Volgende stap" value={analysis.nextStep} isWide />
         {analysis.promisedDate && <Fact label="Belooft te betalen op" value={formatDay(analysis.promisedDate)} />}
       </dl>
-      {analysis.needsHuman && <HumanCheck reason={analysis.humanReason} />}
       {paymentPlan && <PaymentPlanTable plan={paymentPlan} />}
       <ReplyEditor key={result.reply} initialReply={result.reply} />
       <ModelInputView result={result} />

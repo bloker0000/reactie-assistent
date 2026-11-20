@@ -4,10 +4,12 @@ import { useActionState, useId, useState } from 'react'
 import { MAX_MESSAGE_LENGTH } from '@/lib/analysis'
 import { type AnalysisState, analyzeAction, IDLE_STATE } from '@/lib/analyzeAction'
 import type { CollectionCase } from '@/lib/cases'
-import { DEBTOR_TYPE_LABELS } from '@/lib/labels'
+import { CATEGORY_LABELS, DEBTOR_TYPE_LABELS } from '@/lib/labels'
 import { formatEuros } from '@/lib/money'
+import { useRevealOnArrival } from '@/hooks/useRevealOnArrival'
 import { AnalysisView } from './AnalysisView'
 import { Fact } from './Fact'
+import { PendingNotice } from './PendingNotice'
 
 // only for browsers without field-sizing, the others grow the field with its text
 const MESSAGE_ROWS = 9
@@ -15,6 +17,7 @@ const MESSAGE_ROWS = 9
 export function CaseDetail({ collectionCase }: { collectionCase: CollectionCase }) {
   const [message, setMessage] = useState(collectionCase.message)
   const [state, formAction, isPending] = useActionState(analyzeAction, IDLE_STATE)
+  const resultRef = useRevealOnArrival(state.status === 'done' ? state.result : null)
   const messageId = useId()
   const isEdited = message !== collectionCase.message
   return (
@@ -54,11 +57,21 @@ export function CaseDetail({ collectionCase }: { collectionCase: CollectionCase 
           )}
         </div>
       </form>
-      <div aria-live="polite" aria-busy={isPending} className={isPending ? 'mt-10 opacity-50' : 'mt-10'}>
-        <AnalysisOutcome state={state} />
+      <p role="status" className="sr-only">
+        {describeStatus(state, isPending)}
+      </p>
+      <div ref={resultRef} className="mt-10 scroll-mt-6">
+        <AnalysisOutcome state={state} isPending={isPending} />
       </div>
     </section>
   )
+}
+
+// a screen reader hears this short line instead of the whole result
+function describeStatus(state: AnalysisState, isPending: boolean) {
+  if (isPending) return 'Het model leest de reactie.'
+  if (state.status !== 'done') return ''
+  return `Analyse klaar: ${CATEGORY_LABELS[state.result.analysis.category].toLowerCase()}.`
 }
 
 function CaseHeading({ collectionCase }: { collectionCase: CollectionCase }) {
@@ -79,7 +92,8 @@ function CaseHeading({ collectionCase }: { collectionCase: CollectionCase }) {
   )
 }
 
-function AnalysisOutcome({ state }: { state: AnalysisState }) {
+function AnalysisOutcome({ state, isPending }: { state: AnalysisState; isPending: boolean }) {
+  if (isPending) return <PendingNotice />
   if (state.status === 'idle') return null
   if (state.status === 'failed') {
     return (

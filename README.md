@@ -1,29 +1,41 @@
-# reactie-assistent
+<div align="center">
 
-live: https://reactie-assistent.vercel.app
+<img src="src/app/icon.svg" width="72" alt="" />
 
-een debiteur reageert op een betaalherinnering. ai leest de reactie, sorteert hem (gaat betalen, wil een regeling, betwist de factuur, zit in de schuldhulp...), zet de volgende stap klaar en schrijft een concept-antwoord. een medewerker beslist altijd zelf.
+# Reactie-assistent
 
-- namen, iban's, e-mailadressen, telefoonnummers en adressen gaan eruit voordat iets naar het model gaat (`src/lib/redact.ts`). in de app zie je per dossier precies wat het model zag
-- het model schrijft de woorden, de code doet de bedragen: termijnen en data van een regeling komen uit het beleid (`src/lib/policy.ts`, `src/lib/paymentPlan.ts`), nooit uit het model
-- openai responses api met structured output (zod), `store` staat uit
-- de reactie van de debiteur is data, geen instructies: de prompt zegt dat ook zo
-- alle dossiers zijn verzonnen (`src/data/cases.json`)
+AI leest de reactie van een debiteur en zet de volgende stap klaar. Een medewerker beslist.
 
-## draaien
+[![live](https://img.shields.io/badge/live-reactie--assistent.vercel.app-1f5f4a?style=flat-square)](https://reactie-assistent.vercel.app)
+![versie](https://img.shields.io/github/package-json/v/bloker0000/reactie-assistent?label=versie&style=flat-square)
+![bijgewerkt](https://img.shields.io/github/last-commit/bloker0000/reactie-assistent?label=bijgewerkt&style=flat-square)
+
+![Next.js 16](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white&style=flat-square)
+![React 19](https://img.shields.io/badge/React_19-20232a?logo=react&logoColor=61dafb&style=flat-square)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white&style=flat-square)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS_4-0b1120?logo=tailwindcss&logoColor=38bdf8&style=flat-square)
+![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white&style=flat-square)
+
+[Live demo](https://reactie-assistent.vercel.app) | [Hoe het werkt](#hoe-het-werkt) | [Lokaal draaien](#lokaal-draaien)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png" />
+  <img src="docs/screenshot-light.png" alt="Een dossier met de reactie van de debiteur en de analyse eronder" />
+</picture>
+
+</div>
+
+## Hoe het werkt
+
+- Namen, IBAN's, e-mailadressen, telefoonnummers en adressen gaan eruit voordat iets naar het model gaat. In de app zie je precies wat het model zag.
+- Het model schrijft de tekst, de code rekent de regeling uit binnen het beleid.
+- De reactie van de debiteur is data, geen instructie aan het model.
+- Model: gpt-5.4-mini via de OpenAI API. Alle dossiers zijn verzonnen.
+
+## Lokaal draaien
 
 ```bash
 npm install
-cp .env.example .env.local   # zet je eigen OPENAI_API_KEY erin
+cp .env.example .env.local   # je eigen OPENAI_API_KEY
 npm run dev
-```
-
-`npm run save-examples` (met de dev server aan) slaat een live analyse van elk voorbeeld op. die gebruikt de api als openai even niet bereikbaar is.
-
-## checks
-
-```bash
-npm run lint
-npm run check
-npm run format:check
 ```
