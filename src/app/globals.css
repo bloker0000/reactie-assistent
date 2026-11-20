@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+:root {
+  --paper: #f5f3ee;
+  --surface: #ffffff;
+  --ink: #1c1b19;
+  --ink-soft: #5c5952;
+  --chosen: #e7e2d6;
+  --accent: #1f5f4a;
+  --accent-hover: #174a39;
+  --on-accent: #ffffff;
+  --attention: #f4e4c4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151513;
+    --surface: #1f1e1b;
+    --ink: #edebe6;
+    --ink-soft: #a8a59d;
+    --chosen: #2e2c27;
+    --accent: #7cc4a5;
+    --accent-hover: #95d3b8;
+    --on-accent: #0f231b;
+    --attention: #3b3122;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-chosen: var(--chosen);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-attention: var(--attention);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --animate-fade-in: fade-in 220ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

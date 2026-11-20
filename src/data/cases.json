@@ -1,0 +1,68 @@
+[
+  {
+    "id": "dentist-payment-plan",
+    "creditor": "Tandartspraktijk De Linde",
+    "debtorName": "Fatima de Vries",
+    "debtorType": "consumer",
+    "invoiceNumber": "TL-2026-1187",
+    "amountCents": 48640,
+    "daysOverdue": 21,
+    "remindersSent": 1,
+    "message": "Goedemiddag,\n\nIk heb uw herinnering gekregen voor de rekening van de tandarts. Ik kan de € 486,40 nu niet in één keer betalen, ik ben net verhuisd en het is even krap. Kan ik het in een paar maanden betalen? Ongeveer 80 euro per maand zou lukken.\n\nMijn rekeningnummer is NL91 ABNA 0417 1643 00 als u dat nodig heeft, en u kunt me bellen op 06-12345678.\n\nGroet,\nFatima de Vries"
+  },
+  {
+    "id": "wholesale-dispute",
+    "creditor": "Groothandel Noordkade",
+    "debtorName": "Mark Jansen",
+    "debtorType": "business",
+    "invoiceNumber": "GN-26-0412",
+    "amountCents": 124800,
+    "daysOverdue": 45,
+    "remindersSent": 2,
+    "message": "Geachte heer, mevrouw,\n\nWe hebben factuur GN-26-0412 ontvangen, maar de levering van 3 oktober was niet compleet: er ontbraken twee dozen servetten. Dat hebben we toen direct gemeld bij uw chauffeur. We betalen graag het deel dat wel geleverd is, zodra we een creditnota voor de rest hebben.\n\nMet vriendelijke groet,\nMark Jansen\nInkoop, Lunchroom Jansen\nMolenstraat 14, 3011 AB Rotterdam\n010-4567890"
+  },
+  {
+    "id": "webshop-already-paid",
+    "creditor": "Fietsonderdelen Online",
+    "debtorName": "Sanne Bakker",
+    "debtorType": "consumer",
+    "invoiceNumber": "FO-883214",
+    "amountCents": 8995,
+    "daysOverdue": 9,
+    "remindersSent": 1,
+    "message": "Ik heb dit vorige week al overgemaakt! Waarom krijg ik nu weer een herinnering? Kijk eerst even goed voordat u mensen lastigvalt. Betaald op 12 november vanaf NL20 INGB 0001 2345 67.\n\nS. Bakker"
+  },
+  {
+    "id": "transit-fine-guardian",
+    "creditor": "Vervoersbedrijf Stadslijn",
+    "debtorName": "Kevin Pinas",
+    "debtorType": "consumer",
+    "invoiceNumber": "UB-2026-55120",
+    "amountCents": 6340,
+    "daysOverdue": 60,
+    "remindersSent": 3,
+    "message": "Beste,\n\nIk zit sinds september in de schuldhulpverlening en heb een bewindvoerder. Wilt u alle post over deze boete naar haar sturen: Bewindvoering Maas, Havenstraat 12, 3024 AD Rotterdam, info@bewindvoeringmaas.example. Ik mag zelf niks meer betalen.\n\nKevin Pinas"
+  },
+  {
+    "id": "club-will-pay",
+    "creditor": "Zwemvereniging De Golfslag",
+    "debtorName": "Lisa van Dijk",
+    "debtorType": "consumer",
+    "invoiceNumber": "ZV-2026-0311",
+    "amountCents": 7500,
+    "daysOverdue": 14,
+    "remindersSent": 1,
+    "message": "Hoi! Sorry, helemaal vergeten. Ik krijg op de 25e mijn salaris, dan betaal ik de contributie meteen. Kan dat nog via de link uit de mail?\n\nGroetjes, Lisa"
+  },
+  {
+    "id": "physio-question",
+    "creditor": "Fysiotherapie Het Anker",
+    "debtorName": "Mehmet Yilmaz",
+    "debtorType": "consumer",
+    "invoiceNumber": "FA-2026-2290",
+    "amountCents": 14500,
+    "daysOverdue": 30,
+    "remindersSent": 2,
+    "message": "Goedendag,\n\nIk begrijp deze rekening niet. Ik ben in augustus twee keer bij de fysio geweest en dacht dat mijn verzekering dat betaalde. Kunt u mij een kopie van de nota sturen met de behandelingen erop? Dat mag naar m.yilmaz@example.com.\n\nVriendelijke groet,\nM. Yilmaz"
+  }
+]

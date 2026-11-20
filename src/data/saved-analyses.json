@@ -1,0 +1,74 @@
+{
+  "dentist-payment-plan": {
+    "category": "payment_plan",
+    "priority": "normal",
+    "priorityReason": "Er is eerst een collega nodig om de regeling te beoordelen.",
+    "summary": "De debiteur kan het openstaande bedrag niet in één keer betalen en vraagt om een regeling van ongeveer € 80 per maand.",
+    "nextStep": "Een collega beoordeelt of een regeling van 7 termijnen mogelijk is binnen het beleid.",
+    "needsHuman": true,
+    "humanReason": "Het voorgestelde maandbedrag komt uit op meer termijnen dan het beleid toestaat.",
+    "requestedTerms": 7,
+    "promisedDate": null,
+    "reply": "Beste [NAAM],\n\nDank voor uw bericht. Ik begrijp dat het bedrag nu niet in één keer lukt. U geeft aan dat u ongeveer € 80 per maand kunt betalen voor [FACTUURNUMMER] met een openstaand bedrag van € 486,40.\n\nIk laat een collega kijken of een betalingsregeling mogelijk is binnen ons beleid. U ontvangt daarover zo snel mogelijk bericht.\n\nMet vriendelijke groet,\n[SCHULDEISER]"
+  },
+  "wholesale-dispute": {
+    "category": "dispute",
+    "priority": "normal",
+    "priorityReason": "Er is een inhoudelijk geschil dat eerst moet worden gecontroleerd.",
+    "summary": "De debiteur meldt dat de levering onvolledig was en wil pas betalen na een creditnota.",
+    "nextStep": "Een collega controleert de factuur en de melding over de incomplete levering voordat er verder contact wordt opgenomen.",
+    "needsHuman": true,
+    "humanReason": "Er moet eerst worden nagegaan of de klacht over de levering klopt.",
+    "requestedTerms": null,
+    "promisedDate": null,
+    "reply": "Beste [NAAM],\n\nDank voor uw bericht. We hebben uw melding over factuur [FACTUURNUMMER] en de incomplete levering ontvangen. Een collega controleert dit eerst en bekijkt of er een creditnota nodig is.\n\nTot die tijd zetten we de herinnering even on hold. Zodra de controle is afgerond, nemen we opnieuw contact met u op.\n\nMet vriendelijke groet,\n[SCHULDEISER]"
+  },
+  "webshop-already-paid": {
+    "category": "already_paid",
+    "priority": "normal",
+    "priorityReason": "De betaling moet eerst worden gecontroleerd voordat verdere stappen volgen.",
+    "summary": "De debiteur geeft aan dat de factuur al op 12 november is betaald en vraagt om eerst goed te controleren.",
+    "nextStep": "Een collega controleert de betaling bij de bank voordat er verder wordt herinnerd.",
+    "needsHuman": true,
+    "humanReason": "De opgegeven betaling moet eerst handmatig worden nagekeken.",
+    "requestedTerms": null,
+    "promisedDate": null,
+    "reply": "Beste [NAAM],\n\nDank voor uw reactie. U geeft aan dat u het bedrag op 12 november vanaf [IBAN] heeft overgemaakt. Wij controleren dit eerst zorgvuldig in onze administratie en bij de bank.\n\nTot die tijd hoeft u niets te doen. Zodra wij meer weten, laten wij u dat weten.\n\nMet vriendelijke groet,\n[SCHULDEISER]"
+  },
+  "transit-fine-guardian": {
+    "category": "financial_trouble",
+    "priority": "high",
+    "priorityReason": "Er is een bewindvoerder genoemd en daarom moet het contact direct worden aangepast.",
+    "summary": "De debiteur geeft aan in schuldhulpverlening te zitten en een bewindvoerder te hebben, met verzoek om alle post naar die bewindvoerder te sturen.",
+    "nextStep": "Zet de herinneringen stil en laat een collega de contactgegevens van de bewindvoerder controleren voordat er verder wordt gecommuniceerd.",
+    "needsHuman": true,
+    "humanReason": "Een collega moet eerst vaststellen dat alle communicatie voortaan via de bewindvoerder loopt.",
+    "requestedTerms": null,
+    "promisedDate": null,
+    "reply": "Beste [NAAM],\n\nDank voor uw bericht. Wij hebben uw melding over de schuldhulpverlening en bewindvoering ontvangen. Wij sturen deze kwestie graag verder via uw bewindvoerder.\n\nWilt u ons nog laten weten of de correspondentie voortaan naar Bewindvoering Maas kan worden gestuurd op [ADRES], [POSTCODE] Rotterdam, [EMAIL]? Zodra dit is bevestigd, nemen wij contact op via die route.\n\nMet vriendelijke groet,\n[SCHULDEISER]"
+  },
+  "club-will-pay": {
+    "category": "will_pay",
+    "priority": "normal",
+    "priorityReason": "De debiteur zegt op 25 november te betalen en vraagt alleen om de link.",
+    "summary": "De debiteur geeft aan op 25 november te betalen zodra het salaris binnen is en wil dat via de betaallink doen.",
+    "nextStep": "Stuur een vriendelijke bevestiging met de betaallink en noteer de beloofde betaaldatum.",
+    "needsHuman": false,
+    "humanReason": null,
+    "requestedTerms": null,
+    "promisedDate": "2026-11-25",
+    "reply": "Beste [NAAM],\n\nDank voor uw bericht. Fijn dat u aangeeft de contributie op 25 november te betalen zodra uw salaris is ontvangen. U kunt dit inderdaad nog via de betaallink uit de e-mail doen.\n\nDe openstaande factuur [FACTUURNUMMER] bedraagt [BEDRAG]. U kunt betalen via [BETAALLINK].\n\nAls de betaling is gedaan, is dat voor ons voldoende.\n\nMet vriendelijke groet,\n[SCHULDEISER]"
+  },
+  "physio-question": {
+    "category": "question",
+    "priority": "normal",
+    "priorityReason": "Er is geen spoed; de debiteur vraagt om uitleg en een kopie van de nota.",
+    "summary": "De debiteur begrijpt de rekening niet en vraagt om een kopie van de nota met de behandelingen.",
+    "nextStep": "Een collega controleert de nota en stuurt de gevraagde kopie naar het opgegeven e-mailadres.",
+    "needsHuman": false,
+    "humanReason": null,
+    "requestedTerms": null,
+    "promisedDate": null,
+    "reply": "Beste [NAAM],\n\nDank voor uw bericht. Wij zien dat u de rekening niet herkent. Een collega controleert dit en stuurt u een kopie van de nota met de behandelingen naar [EMAIL].\n\nAls u daarna nog vragen heeft, dan kunt u uiteraard opnieuw reageren.\n\nMet vriendelijke groet,\n[SCHULDEISER]"
+  }
+}
