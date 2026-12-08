@@ -4,7 +4,7 @@
 
 # Reactie-assistent
 
-AI leest de reactie van een debiteur en zet de volgende stap klaar. Een medewerker beslist.
+AI leest de reactie van een debiteur en zet de volgende stap klaar.
 
 [![live](https://img.shields.io/badge/live-reactie--assistent.vercel.app-1f5f4a?style=flat-square)](https://reactie-assistent.vercel.app)
 ![versie](https://img.shields.io/github/package-json/v/bloker0000/reactie-assistent?label=versie&style=flat-square)
@@ -29,8 +29,8 @@ AI leest de reactie van een debiteur en zet de volgende stap klaar. Een medewerk
 
 - Namen, IBAN's, e-mailadressen, telefoonnummers en adressen gaan eruit voordat iets naar het model gaat. In de app zie je precies wat het model zag.
 - Het model schrijft de tekst, de code rekent de regeling uit binnen het beleid.
-- De reactie van de debiteur is data, geen instructie aan het model.
-- Model: gpt-5.4-mini via de OpenAI API. Alle dossiers zijn verzonnen.
+- De reactie van de debiteur is data.
+- Model: gpt-5.4-mini via de OpenAI API.
 
 ## Lokaal draaien
 
